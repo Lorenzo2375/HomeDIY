@@ -19,6 +19,14 @@ config/icon="res://icon.svg"
 
 EventBus="*uid://dg24gxd30rlp4"
 SaveManager="*uid://b3yqk3326nn16"
+ImpiantiManager="*uid://82wnv8bvhhig"
+GuastiManager="*uid://bljeckd50umyp"
+InventoryManager="*uid://bgur3seky7sjy"
+InventoryHud="*uid://ce77xkxv24wav"
+OverlayManager="*uid://coop4s3hnwfq1"
+MissionManager="*uid://csydqlpvi4qai"
+MissionHud="*uid://bceyd42iv1v5s"
+FeedbackHud="*uid://dvctpv3t37ow2"
 
 [display]
 
