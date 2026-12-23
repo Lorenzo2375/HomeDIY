@@ -1,7 +1,7 @@
 extends Node2D
 
-@onready var sfondo_dark: Sprite2D = $Sfondo_dark
-@onready var sfondo_light: Sprite2D = $Sfondo_light
+@onready var sfondo_dark: Sprite2D = $sfondo_dark
+@onready var sfondo_light: Sprite2D = $sfondo_light
 @onready var burners_overlay: Sprite2D = $Burners_overlay
 @onready var faucet_overlay: Sprite2D = $Faucet_overlay
 @onready var oven_overlay: Sprite2D = $Oven_overlay

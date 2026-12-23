@@ -29,12 +29,12 @@ texturePreseDerivazone = ExtResource("5_18yy6")
 textureNastroLuci = ExtResource("6_xtj0x")
 textureNastroPrese = ExtResource("7_58uvl")
 
-[node name="Sfondo_dark" type="Sprite2D" parent="." unique_id=2030932375]
+[node name="sfondo_dark" type="Sprite2D" parent="." unique_id=2030932375]
 visible = false
 texture = ExtResource("3_dxedf")
 centered = false
 
-[node name="Sfondo_light" type="Sprite2D" parent="." unique_id=1851635383]
+[node name="sfondo_light" type="Sprite2D" parent="." unique_id=1851635383]
 visible = false
 texture_filter = 1
 texture = ExtResource("1_ou3a7")
@@ -57,7 +57,7 @@ centered = false
 
 [node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("7_6oogs")]
 
-[node name="Interruttore_luce" type="Button" parent="." unique_id=194539006]
+[node name="Interruttore_luce" type="Button" parent="." unique_id=194539006 groups=["Interrutori"]]
 offset_left = 33.0
 offset_top = 373.0
 offset_right = 81.0

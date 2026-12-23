@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://drjfm56hmrjh0"]
+
+[ext_resource type="Script" uid="uid://bo27hc7ms3bqh" path="res://src/autoload/audio_manager.gd" id="1_auov6"]
+[ext_resource type="AudioStream" uid="uid://cc06hfkvjtqqn" path="res://assets/sound/dragon-studio-pop-402324.mp3" id="2_pbdaj"]
+[ext_resource type="AudioStream" uid="uid://bgefyy4g83tdu" path="res://assets/sound/ON.wav" id="3_cmdha"]
+[ext_resource type="AudioStream" uid="uid://bggyt08kprvtx" path="res://assets/sound/OFF.wav" id="4_mdxe6"]
+[ext_resource type="AudioStream" uid="uid://cmh0f7bd42wjm" path="res://assets/sound/universfield-hammer-steel-impact-454390.mp3" id="5_8tiyr"]
+
+[node name="AudioManager" type="Node" unique_id=2100731448]
+script = ExtResource("1_auov6")
+
+[node name="SfxClick" type="AudioStreamPlayer" parent="." unique_id=1480535446]
+stream = ExtResource("2_pbdaj")
+volume_db = -14.596
+pitch_scale = 3.4
+
+[node name="SfxInterruttoreON" type="AudioStreamPlayer" parent="." unique_id=582843540 groups=["Interrutori"]]
+stream = ExtResource("3_cmdha")
+volume_db = -10.692
+pitch_scale = 2.64
+
+[node name="SfxInterruttoreOFF" type="AudioStreamPlayer" parent="." unique_id=1700183321]
+stream = ExtResource("4_mdxe6")
+volume_db = -10.035
+pitch_scale = 2.64
+
+[node name="SfxHammer" type="AudioStreamPlayer" parent="." unique_id=210697320 groups=["Martello"]]
+stream = ExtResource("5_8tiyr")
