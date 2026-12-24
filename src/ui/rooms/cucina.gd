@@ -44,6 +44,10 @@ func _on_interruttore_luce_pressed() -> void:
 
 func _on_interruttore_burners_pressed() -> void:
 	burners_overlay.visible=!burners_overlay.visible
+	if (burners_overlay.visible):
+		AudioManager.play_piano()
+	else :
+		AudioManager.stop_piano()
 	EventBus.interactable_clicked.emit("interruttore_fornelli")
 
 

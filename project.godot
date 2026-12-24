@@ -43,6 +43,7 @@ enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
 
 Interrutori=""
 Martello=""
+NoSfx=""
 
 [physics]
 
