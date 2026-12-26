@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cci4tn2nerqx8"]
+
+[ext_resource type="Texture2D" uid="uid://dictdk7plcx08" path="res://assets/ui/rooms/camera_da_letto_1280x720_luce_accesa.png" id="1_2e0j1"]
+[ext_resource type="Script" uid="uid://dvt6idcklhgvl" path="res://src/ui/rooms/camera.gd" id="1_o2tc0"]
+[ext_resource type="Texture2D" uid="uid://dv5jrshfq4a03" path="res://assets/ui/rooms/camera_da_letto_1280x720_luce_spenta.png" id="2_g0lpg"]
+[ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="3_g0lpg"]
+
+[node name="Camera" type="Node2D" unique_id=1100627640]
+script = ExtResource("1_o2tc0")
+
+[node name="luceAccesa" type="Sprite2D" parent="." unique_id=809027502]
+visible = false
+texture = ExtResource("1_2e0j1")
+centered = false
+
+[node name="luceSpenta" type="Sprite2D" parent="." unique_id=981939204]
+texture = ExtResource("2_g0lpg")
+centered = false
+
+[node name="NavigazioneStanze" parent="." unique_id=1674718038 instance=ExtResource("3_g0lpg")]
+stanza_corrente = "camera"
+
+[node name="interruttore_luce" type="Button" parent="." unique_id=550698824]
+offset_left = 43.0
+offset_top = 377.0
+offset_right = 81.0
+offset_bottom = 431.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
