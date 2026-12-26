@@ -23,6 +23,7 @@ extends Node2D
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
 	update_elec()
+	update_idra()
 
 func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
