@@ -11,12 +11,14 @@ enum Guarnizione {INTEGRA, PERDITA, OTTURATO, ASSENTE}
 
 var statoGuarnizione: Guarnizione
 var statoPressione: Pressione
+var prob_perdita: float = 0.5
 
-func _init(p_id: String, p_nome: String, p_tipo: TipoNodo, p_peso: float = 0.0, p_guarnizione: Guarnizione = Guarnizione.INTEGRA, p_pressione: Pressione = Pressione.MEDIA) -> void:
+func _init(p_id: String, p_nome: String, p_tipo: TipoNodo, p_peso: float = 0.0, p_perdita: float = 0.5,p_guarnizione: Guarnizione = Guarnizione.INTEGRA, p_pressione: Pressione = Pressione.MEDIA) -> void:
 	super._init(p_id, p_nome, p_tipo)
 	pesoGuasto = p_peso
 	statoGuarnizione = p_guarnizione
 	statoPressione = p_pressione
+	prob_perdita = p_perdita
 	if (tipo == NodoImpianto.TipoNodo.TERMINALE):
 		trigger = false
 

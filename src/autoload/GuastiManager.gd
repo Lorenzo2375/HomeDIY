@@ -75,8 +75,11 @@ func genera_guasto_idraulico() -> void:
 		return
 	
 	# TODO: Differenzia il guasto tra otturazione e perdita
-	
-	nodoBersaglio.statoGuarnizione = NodoIdraulico.Guarnizione.OTTURATO
+	if randf() < nodoBersaglio.prob_perdita:
+		nodoBersaglio.statoGuarnizione = NodoIdraulico.Guarnizione.PERDITA
+	else:
+		nodoBersaglio.statoGuarnizione = NodoIdraulico.Guarnizione.OTTURATO
+		
 	nodoBersaglio.scoperto = false
 	ImpiantiManager.aggiorna_stato_idraulico()
 

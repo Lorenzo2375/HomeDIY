@@ -28,6 +28,8 @@ func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
 		# devo aggiornare le luci e tutti i componenti elettrici
 		update_elec()
+	elif(impiantoID == "IDRAULICO"):
+		update_idra()
 
 func update_elec() -> void:
 	# Verifica tutti gli utilizzatori elettrici della stanza
@@ -57,6 +59,31 @@ func update_elec() -> void:
 			lavatrice.visible = false
 		check_luci_specchio()
 		check_tazza_wc()
+
+func update_idra() -> void:
+	# Verifica tutti gli utilizzatori idraulici della stanza
+	var lavabo := ImpiantiManager.idraulico.ricercaNodo("LAVABO")
+	var bidet := ImpiantiManager.idraulico.ricercaNodo("BIDET")
+	#var WC := ImpiantiManager.idraulico.ricercaNodo("WC")
+	var vasca := ImpiantiManager.idraulico.ricercaNodo("VASCA")
+	#var washer := ImpiantiManager.idraulico.ricercaNodo("LAVATRICE")
+	
+	# Apre e chiude i rubinetti (vasca, bidet, lavabo)
+	if (lavabo.is_working()):
+		rubinetto_1.visible = true
+	else:
+		rubinetto_1.visible = false
+	
+	if(vasca.is_working()):
+		rubinetto_2.visible = true
+	else:
+		rubinetto_2.visible = false
+	
+	if (bidet.is_working()):
+		rubinetto_3.visible = true
+	else:
+		rubinetto_3.visible = false
+
 
 func _on_interruttore_luce_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_BAGNO")
@@ -94,15 +121,16 @@ func check_tazza_wc() -> void:
 
 
 func _on_interruttore_rubinetto_1_pressed() -> void:
-	rubinetto_1.visible = not rubinetto_1.visible
-
+	ImpiantiManager.toggle_faucet("LAVABO")
+	EventBus.interactable_clicked.emit("LAVABO")
 
 func _on_interruttore_rubinetto_2_pressed() -> void:
-	rubinetto_2.visible = not rubinetto_2.visible
-
+	ImpiantiManager.toggle_faucet("VASCA")
+	EventBus.interactable_clicked.emit("VASCA")
 
 func _on_interruttore_rubinetto_3_pressed() -> void:
-	rubinetto_3.visible = not rubinetto_3.visible
+	ImpiantiManager.toggle_faucet("BIDET")
+	EventBus.interactable_clicked.emit("BIDET")
 
 
 func _on_interruttore_wc_pressed() -> void:
