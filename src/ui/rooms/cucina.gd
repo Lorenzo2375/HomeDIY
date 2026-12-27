@@ -6,6 +6,7 @@ extends Node2D
 @onready var faucet_overlay: Sprite2D = $Faucet_overlay
 @onready var oven_overlay: Sprite2D = $Oven_overlay
 @export var scatolaDerivazioneScene: PackedScene
+@export var textureLavello: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -83,4 +84,9 @@ func _on_bottone_derivazione_pressed() -> void:
 		"texture_prese": texturePreseDerivazone,
 		"texture_nastro_prese": textureNastroPrese,
 		"texture_nastro_luci": textureNastroLuci
+	})
+
+func _on_bottone_lavello_pressed() -> void:
+		OverlayManager.apriOverlay(textureLavello, {
+		"nodo_id": "LAVELLO"
 	})

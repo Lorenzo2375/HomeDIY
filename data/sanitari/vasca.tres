@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AssetSanitario" format=3 uid="uid://kvg0ewyydhdm"]
+
+[ext_resource type="Script" uid="uid://b4jctgr8av7af" path="res://src/ui/overlays/AssetSanitario.gd" id="1_1b2ha"]
+[ext_resource type="Texture2D" uid="uid://c38lc1mv2ocg7" path="res://assets/sprites/close-ups/vasca_bagno_closeup_1280x720_intasata.png" id="2_1b2ha"]
+[ext_resource type="Texture2D" uid="uid://cbufybjhpplfu" path="res://assets/sprites/close-ups/vasca_bagno_closeup_1280x720_sturalavandini_premuto.png" id="3_6udrj"]
+[ext_resource type="Texture2D" uid="uid://cg21lrrxyjdei" path="res://assets/sprites/close-ups/vasca_bagno_closeup_1280x720_sturalavandini_riposo.png" id="4_fe2ia"]
+[ext_resource type="Texture2D" uid="uid://ck1iciixgiydo" path="res://assets/sprites/close-ups/vasca_bagno_closeup_1280x720_libera.png" id="5_x2i35"]
+
+[resource]
+script = ExtResource("1_1b2ha")
+nodoID = "VASCA"
+textureVuoto = ExtResource("5_x2i35")
+texturePieno = ExtResource("2_1b2ha")
+textureSturaUp = ExtResource("4_fe2ia")
+textureSturaDown = ExtResource("3_6udrj")
+metadata/_custom_type_script = "uid://b4jctgr8av7af"

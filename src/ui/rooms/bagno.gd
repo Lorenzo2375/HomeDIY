@@ -15,6 +15,8 @@ extends Node2D
 @onready var lavatrice: Sprite2D = $lavatrice
 @export var scatolaDerivazioneScene: PackedScene
 @export var textureLavabo: PackedScene
+@export var textureVasca: PackedScene
+@export var textureBidet: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -160,4 +162,16 @@ func _on_bottone_derivazione_pressed() -> void:
 func _on_bottone_dettaglio_lavabo_pressed() -> void:
 	OverlayManager.apriOverlay(textureLavabo, {
 		"nodo_id": "LAVABO"
+	})
+
+
+func _on_bottone_dettaglio_vasca_pressed() -> void:
+		OverlayManager.apriOverlay(textureVasca, {
+		"nodo_id": "VASCA"
+	})
+
+
+func _on_bottone_dettaglio_bidet_pressed() -> void:
+		OverlayManager.apriOverlay(textureBidet, {
+		"nodo_id": "BIDET"
 	})

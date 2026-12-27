@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://duqu7ytpee4os" path="res://src/ui/overlays/RiparaSanitario.gd" id="1_bu3x4"]
 [ext_resource type="Script" uid="uid://b4jctgr8av7af" path="res://src/ui/overlays/AssetSanitario.gd" id="2_5uvdf"]
 [ext_resource type="Resource" uid="uid://dg43immj8whdu" path="res://data/sanitari/lavabo.tres" id="3_j0u4w"]
+[ext_resource type="Resource" uid="uid://ckbumckqu4d6a" path="res://data/sanitari/lavello.tres" id="4_j0u4w"]
+[ext_resource type="Resource" uid="uid://kvg0ewyydhdm" path="res://data/sanitari/vasca.tres" id="5_ya3gk"]
+[ext_resource type="Resource" uid="uid://duv1r1p8v7vl7" path="res://data/sanitari/bidet.tres" id="6_lntxj"]
 
 [node name="Sanitario" type="Control" unique_id=634321262]
 layout_mode = 3
@@ -12,7 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bu3x4")
-confs = Array[ExtResource("2_5uvdf")]([ExtResource("3_j0u4w")])
+confs = Array[ExtResource("2_5uvdf")]([ExtResource("4_j0u4w"), ExtResource("3_j0u4w"), ExtResource("5_ya3gk"), ExtResource("6_lntxj")])
 
 [node name="sanitario" type="Sprite2D" parent="." unique_id=601325580]
 centered = false
@@ -33,7 +36,7 @@ text = "Chiudi"
 layout_mode = 0
 offset_left = 163.0
 offset_top = 264.0
-offset_right = 1125.0
+offset_right = 1148.0
 offset_bottom = 498.0
 focus_mode = 0
 mouse_default_cursor_shape = 2

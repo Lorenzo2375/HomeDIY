@@ -30,6 +30,8 @@
 script = ExtResource("1_nhsf4")
 scatolaDerivazioneScene = ExtResource("2_lk5yd")
 textureLavabo = ExtResource("3_khe0v")
+textureVasca = ExtResource("3_khe0v")
+textureBidet = ExtResource("3_khe0v")
 textureDerivazioneOpen = ExtResource("3_ns06l")
 textureLuciDerivazone = ExtResource("4_acl2l")
 texturePreseDerivazone = ExtResource("5_qiga7")
@@ -42,6 +44,7 @@ texture = ExtResource("2_y3lci")
 centered = false
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=1931012829]
+visible = false
 texture = ExtResource("3_swinu")
 centered = false
 
@@ -192,7 +195,7 @@ mouse_default_cursor_shape = 2
 flat = true
 
 [node name="interruttore_wc" type="Button" parent="." unique_id=433929522]
-offset_left = 1064.0
+offset_left = 1073.0
 offset_top = 565.0
 offset_right = 1221.0
 offset_bottom = 641.0
@@ -219,6 +222,24 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
+[node name="bottone_dettaglio_vasca" type="Button" parent="." unique_id=2116776646]
+offset_left = 637.0
+offset_top = 444.0
+offset_right = 941.0
+offset_bottom = 602.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_dettaglio_bidet" type="Button" parent="." unique_id=1282373806]
+offset_left = 947.0
+offset_top = 523.0
+offset_right = 1067.0
+offset_bottom = 651.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
 [connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
 [connection signal="pressed" from="interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
 [connection signal="pressed" from="interruttore_specchio" to="." method="_on_interruttore_specchio_pressed"]
@@ -230,3 +251,5 @@ flat = true
 [connection signal="pressed" from="interruttore_wc" to="." method="_on_interruttore_wc_pressed"]
 [connection signal="pressed" from="bottone_derivazione" to="." method="_on_bottone_derivazione_pressed"]
 [connection signal="pressed" from="bottone_dettaglio_lavabo" to="." method="_on_bottone_dettaglio_lavabo_pressed"]
+[connection signal="pressed" from="bottone_dettaglio_vasca" to="." method="_on_bottone_dettaglio_vasca_pressed"]
+[connection signal="pressed" from="bottone_dettaglio_bidet" to="." method="_on_bottone_dettaglio_bidet_pressed"]
