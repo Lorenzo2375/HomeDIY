@@ -31,9 +31,9 @@ func aggiorna_stato_elettrico() -> void:
 	EventBus.graph_state_changed.emit("ELETTRICO")
 
 func toggle_faucet(nodoID: String) -> void:
+	verificaGuasti(idraulico.ricercaNodo(nodoID))
 	idraulico.ricercaNodo(nodoID).toggle()
 	aggiorna_stato_idraulico()
-	verificaGuasti(idraulico.ricercaNodo(nodoID))
 
 func aggiorna_stato_idraulico() -> void:
 	idraulico.calcolaPropagation()

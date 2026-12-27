@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://day6yeq3xjw8a" path="res://src/ui/rooms/bagno.gd" id="1_nhsf4"]
 [ext_resource type="PackedScene" uid="uid://cuxbj8o4403xq" path="res://src/ui/overlays/scatola_derivazione.tscn" id="2_lk5yd"]
 [ext_resource type="Texture2D" uid="uid://cgu68ca6xdbga" path="res://assets/ui/rooms/bathroom_1280x720_off.png" id="2_y3lci"]
+[ext_resource type="PackedScene" uid="uid://cmks6nbhxw2p5" path="res://src/ui/overlays/Sanitario.tscn" id="3_khe0v"]
 [ext_resource type="Texture2D" uid="uid://wlfl0b4yh7ar" path="res://assets/sprites/close-ups/scatola_derivazione_bathroom_1280x720_aperta.png" id="3_ns06l"]
 [ext_resource type="Texture2D" uid="uid://tuop6ei1w1v8" path="res://assets/ui/rooms/bathroom_1280x720_on.png" id="3_swinu"]
 [ext_resource type="Texture2D" uid="uid://qyh53tkpiiwu" path="res://assets/sprites/overlays/overlay_junction_bathroom_luci_stripped.png" id="4_acl2l"]
@@ -28,6 +29,7 @@
 [node name="Bagno" type="Node2D" unique_id=1556815159]
 script = ExtResource("1_nhsf4")
 scatolaDerivazioneScene = ExtResource("2_lk5yd")
+textureLavabo = ExtResource("3_khe0v")
 textureDerivazioneOpen = ExtResource("3_ns06l")
 textureLuciDerivazone = ExtResource("4_acl2l")
 texturePreseDerivazone = ExtResource("5_qiga7")
@@ -40,7 +42,6 @@ texture = ExtResource("2_y3lci")
 centered = false
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=1931012829]
-visible = false
 texture = ExtResource("3_swinu")
 centered = false
 
@@ -122,6 +123,7 @@ offset_left = 572.0
 offset_top = 10.0
 offset_right = 704.0
 offset_bottom = 83.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -130,6 +132,7 @@ offset_left = 21.0
 offset_top = 377.0
 offset_right = 70.0
 offset_bottom = 423.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -138,6 +141,7 @@ offset_left = 70.0
 offset_top = 375.0
 offset_right = 119.0
 offset_bottom = 421.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -147,6 +151,7 @@ offset_top = 116.99999
 offset_right = 370.0
 offset_bottom = 164.0
 rotation = 0.17104226
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -155,14 +160,16 @@ offset_left = 485.0
 offset_top = 410.0
 offset_right = 608.0
 offset_bottom = 465.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
 [node name="interruttore_rubinetto1" type="Button" parent="." unique_id=117596272]
-offset_left = 271.0
-offset_top = 368.0
-offset_right = 368.0
-offset_bottom = 443.0
+offset_left = 289.0
+offset_top = 375.0
+offset_right = 335.0
+offset_bottom = 423.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -171,6 +178,7 @@ offset_left = 778.0
 offset_top = 399.0
 offset_right = 889.0
 offset_bottom = 452.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -179,6 +187,7 @@ offset_left = 1003.0
 offset_top = 476.0
 offset_right = 1080.0
 offset_bottom = 538.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -187,6 +196,7 @@ offset_left = 1064.0
 offset_top = 565.0
 offset_right = 1221.0
 offset_bottom = 641.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -195,6 +205,17 @@ offset_left = 559.0
 offset_top = 151.0
 offset_right = 600.0
 offset_bottom = 205.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_dettaglio_lavabo" type="Button" parent="." unique_id=1475795293]
+offset_left = 195.99998
+offset_top = 441.0
+offset_right = 464.25378
+offset_bottom = 499.1774
+rotation = -0.15707964
+focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
@@ -208,3 +229,4 @@ flat = true
 [connection signal="pressed" from="interruttore_rubinetto3" to="." method="_on_interruttore_rubinetto_3_pressed"]
 [connection signal="pressed" from="interruttore_wc" to="." method="_on_interruttore_wc_pressed"]
 [connection signal="pressed" from="bottone_derivazione" to="." method="_on_bottone_derivazione_pressed"]
+[connection signal="pressed" from="bottone_dettaglio_lavabo" to="." method="_on_bottone_dettaglio_lavabo_pressed"]

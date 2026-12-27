@@ -14,6 +14,7 @@ extends Node2D
 @onready var specchio_spento: Sprite2D = $specchio_spento
 @onready var lavatrice: Sprite2D = $lavatrice
 @export var scatolaDerivazioneScene: PackedScene
+@export var textureLavabo: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -153,4 +154,10 @@ func _on_bottone_derivazione_pressed() -> void:
 		"texture_prese": texturePreseDerivazone,
 		"texture_nastro_prese": textureNastroPrese,
 		"texture_nastro_luci": textureNastroLuci
+	})
+
+
+func _on_bottone_dettaglio_lavabo_pressed() -> void:
+	OverlayManager.apriOverlay(textureLavabo, {
+		"nodo_id": "LAVABO"
 	})
