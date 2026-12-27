@@ -14,6 +14,9 @@ extends Node2D
 @onready var specchio_spento: Sprite2D = $specchio_spento
 @onready var lavatrice: Sprite2D = $lavatrice
 @export var scatolaDerivazioneScene: PackedScene
+@export var textureLavabo: PackedScene
+@export var textureVasca: PackedScene
+@export var textureBidet: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -23,11 +26,14 @@ extends Node2D
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
 	update_elec()
+	update_idra()
 
 func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
 		# devo aggiornare le luci e tutti i componenti elettrici
 		update_elec()
+	elif(impiantoID == "IDRAULICO"):
+		update_idra()
 
 func update_elec() -> void:
 	# Verifica tutti gli utilizzatori elettrici della stanza
@@ -57,6 +63,31 @@ func update_elec() -> void:
 			lavatrice.visible = false
 		check_luci_specchio()
 		check_tazza_wc()
+
+func update_idra() -> void:
+	# Verifica tutti gli utilizzatori idraulici della stanza
+	var lavabo := ImpiantiManager.idraulico.ricercaNodo("LAVABO")
+	var bidet := ImpiantiManager.idraulico.ricercaNodo("BIDET")
+	#var WC := ImpiantiManager.idraulico.ricercaNodo("WC")
+	var vasca := ImpiantiManager.idraulico.ricercaNodo("VASCA")
+	#var washer := ImpiantiManager.idraulico.ricercaNodo("LAVATRICE")
+	
+	# Apre e chiude i rubinetti (vasca, bidet, lavabo)
+	if (lavabo.is_working()):
+		rubinetto_1.visible = true
+	else:
+		rubinetto_1.visible = false
+	
+	if(vasca.is_working()):
+		rubinetto_2.visible = true
+	else:
+		rubinetto_2.visible = false
+	
+	if (bidet.is_working()):
+		rubinetto_3.visible = true
+	else:
+		rubinetto_3.visible = false
+
 
 func _on_interruttore_luce_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_BAGNO")
@@ -94,15 +125,16 @@ func check_tazza_wc() -> void:
 
 
 func _on_interruttore_rubinetto_1_pressed() -> void:
-	rubinetto_1.visible = not rubinetto_1.visible
-
+	ImpiantiManager.toggle_faucet("LAVABO")
+	EventBus.interactable_clicked.emit("LAVABO")
 
 func _on_interruttore_rubinetto_2_pressed() -> void:
-	rubinetto_2.visible = not rubinetto_2.visible
-
+	ImpiantiManager.toggle_faucet("VASCA")
+	EventBus.interactable_clicked.emit("VASCA")
 
 func _on_interruttore_rubinetto_3_pressed() -> void:
-	rubinetto_3.visible = not rubinetto_3.visible
+	ImpiantiManager.toggle_faucet("BIDET")
+	EventBus.interactable_clicked.emit("BIDET")
 
 
 func _on_interruttore_wc_pressed() -> void:
@@ -124,4 +156,22 @@ func _on_bottone_derivazione_pressed() -> void:
 		"texture_prese": texturePreseDerivazone,
 		"texture_nastro_prese": textureNastroPrese,
 		"texture_nastro_luci": textureNastroLuci
+	})
+
+
+func _on_bottone_dettaglio_lavabo_pressed() -> void:
+	OverlayManager.apriOverlay(textureLavabo, {
+		"nodo_id": "LAVABO"
+	})
+
+
+func _on_bottone_dettaglio_vasca_pressed() -> void:
+		OverlayManager.apriOverlay(textureVasca, {
+		"nodo_id": "VASCA"
+	})
+
+
+func _on_bottone_dettaglio_bidet_pressed() -> void:
+		OverlayManager.apriOverlay(textureBidet, {
+		"nodo_id": "BIDET"
 	})

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://uior710ds5v"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_8eexo"]
+
+[resource]
+script = ExtResource("1_8eexo")
+id = "idra_sturatura"
+categoria = 3
+ordine = 20
+titolo = "Sturare i sanitari"
+leftTitle = "Quando e dove intervenire"
+leftText = "Quando [b]Lavello[/b], [b]Lavabo[/b], [b]Bidet[/b] o [b]Vasca[/b] sono otturati, aprendo la visuale ravvicinata trovi il sanitario pieno d'acqua.
+
+• Seleziona in mano lo [b]Sturalavandini[/b].
+• Clicca sull'acqua del sanitario per posizionare lo sturalavandini sullo scarico."
+rightTitle = "Come liberare lo scarico"
+rightText = "Con lo sturalavandini posizionato, alterna le [b]frecce direzionali[/b]:
+
+• Premi [b]↓ (Freccia Giù)[/b] per spingere.
+• Premi [b]↑ (Freccia Su)[/b] per tirare.
+
+Servono dalle [b]6 alle 10[/b] pressioni alternate (il numero cambia ogni volta). Chiudere la schermata prima di finire azzera i progressi."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

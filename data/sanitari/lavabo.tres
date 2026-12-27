@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AssetSanitario" format=3 uid="uid://dg43immj8whdu"]
+
+[ext_resource type="Script" uid="uid://b4jctgr8av7af" path="res://src/ui/overlays/AssetSanitario.gd" id="1_u7qlw"]
+[ext_resource type="Texture2D" uid="uid://bq2xarscob4pv" path="res://assets/sprites/close-ups/lavabo_bagno_closeup_1280x720_intasato.png" id="2_lhona"]
+[ext_resource type="Texture2D" uid="uid://cus4jjb6sh3xq" path="res://assets/sprites/close-ups/lavabo_bagno_closeup_1280x720_sturalavandini_premuto.png" id="3_tij7s"]
+[ext_resource type="Texture2D" uid="uid://1jlt1mv03qsw" path="res://assets/sprites/close-ups/lavabo_bagno_closeup_1280x720_sturalavandini_riposo.png" id="4_tij7s"]
+[ext_resource type="Texture2D" uid="uid://2wxb1ru6c265" path="res://assets/sprites/close-ups/lavabo_bagno_closeup_1280x720_libero.png" id="4_tj68t"]
+
+[resource]
+script = ExtResource("1_u7qlw")
+nodoID = "LAVABO"
+textureVuoto = ExtResource("4_tj68t")
+texturePieno = ExtResource("2_lhona")
+textureSturaUp = ExtResource("4_tij7s")
+textureSturaDown = ExtResource("3_tij7s")
+metadata/_custom_type_script = "uid://b4jctgr8av7af"

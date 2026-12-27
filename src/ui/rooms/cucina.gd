@@ -6,6 +6,7 @@ extends Node2D
 @onready var faucet_overlay: Sprite2D = $Faucet_overlay
 @onready var oven_overlay: Sprite2D = $Oven_overlay
 @export var scatolaDerivazioneScene: PackedScene
+@export var textureLavello: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -15,11 +16,14 @@ extends Node2D
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
 	update_elec()
+	update_idra()
 
 func _grafo_aggiornato(impiantoID: String) -> void:
-		if(impiantoID == "ELETTRICO"):
-			# devo aggiornare le luci e tutti i componenti elettrici
-			update_elec()
+	if(impiantoID == "ELETTRICO"):
+		# devo aggiornare le luci e tutti i componenti elettrici
+		update_elec()
+	elif(impiantoID == "IDRAULICO"):
+		update_idra()
 
 func update_elec() -> void:
 	var lampa1 := ImpiantiManager.elettrico.ricercaNodo("LAMP_CUCINA")
@@ -38,6 +42,17 @@ func update_elec() -> void:
 	else:
 		oven_overlay.visible = false
 
+func update_idra() -> void:
+	# Verifica tutti gli utilizzatori idraulici della stanza
+	var lavabo := ImpiantiManager.idraulico.ricercaNodo("LAVELLO")
+	
+	# Apre e chiude i rubinetti (vasca, bidet, lavabo)
+	if (lavabo.is_working()):
+		faucet_overlay.visible = true
+	else:
+		faucet_overlay.visible = false
+
+
 func _on_interruttore_luce_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_CUCINA")
 	EventBus.interactable_clicked.emit("interruttore_cucina")
@@ -52,8 +67,8 @@ func _on_interruttore_burners_pressed() -> void:
 
 
 func _on_interruttore_faucet_pressed() -> void:
-	faucet_overlay.visible=not faucet_overlay.visible
-	EventBus.interactable_clicked.emit("interruttore_lavabo_cucina")
+	ImpiantiManager.toggle_faucet("LAVELLO")
+	EventBus.interactable_clicked.emit("LAVELLO")
 
 
 func _on_interruttore_oven_pressed() -> void:
@@ -73,4 +88,9 @@ func _on_bottone_derivazione_pressed() -> void:
 		"texture_prese": texturePreseDerivazone,
 		"texture_nastro_prese": textureNastroPrese,
 		"texture_nastro_luci": textureNastroLuci
+	})
+
+func _on_bottone_lavello_pressed() -> void:
+		OverlayManager.apriOverlay(textureLavello, {
+		"nodo_id": "LAVELLO"
 	})

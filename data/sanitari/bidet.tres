@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AssetSanitario" format=3 uid="uid://duv1r1p8v7vl7"]
+
+[ext_resource type="Script" uid="uid://b4jctgr8av7af" path="res://src/ui/overlays/AssetSanitario.gd" id="1_d5g1s"]
+[ext_resource type="Texture2D" uid="uid://ci5a0e5lkretc" path="res://assets/sprites/close-ups/bidet_bagno_closeup_1280x720_intasato.png" id="2_d5g1s"]
+[ext_resource type="Texture2D" uid="uid://cm3qgqge3qptx" path="res://assets/sprites/close-ups/bidet_bagno_closeup_1280x720_sturalavandini_premuto.png" id="3_bdpbk"]
+[ext_resource type="Texture2D" uid="uid://bm21si7ny8x5s" path="res://assets/sprites/close-ups/bidet_bagno_closeup_1280x720_sturalavandini_riposo.png" id="4_8m3u6"]
+[ext_resource type="Texture2D" uid="uid://bm6eq06krs0nv" path="res://assets/sprites/close-ups/bidet_bagno_closeup_1280x720_libero.png" id="5_qmnuy"]
+
+[resource]
+script = ExtResource("1_d5g1s")
+nodoID = "BIDET"
+textureVuoto = ExtResource("5_qmnuy")
+texturePieno = ExtResource("2_d5g1s")
+textureSturaUp = ExtResource("4_8m3u6")
+textureSturaDown = ExtResource("3_bdpbk")
+metadata/_custom_type_script = "uid://b4jctgr8av7af"

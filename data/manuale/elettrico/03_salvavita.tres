@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_jxgtg")
 id = "elec_quadro"
+categoria = 2
 ordine = 30
 titolo = "Quadro e salvavita"
 leftTitle = "Salvavita vs Magnetotermico"

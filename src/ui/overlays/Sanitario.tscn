@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cmks6nbhxw2p5"]
+
+[ext_resource type="Script" uid="uid://duqu7ytpee4os" path="res://src/ui/overlays/RiparaSanitario.gd" id="1_bu3x4"]
+[ext_resource type="Script" uid="uid://b4jctgr8av7af" path="res://src/ui/overlays/AssetSanitario.gd" id="2_5uvdf"]
+[ext_resource type="Resource" uid="uid://dg43immj8whdu" path="res://data/sanitari/lavabo.tres" id="3_j0u4w"]
+[ext_resource type="Resource" uid="uid://ckbumckqu4d6a" path="res://data/sanitari/lavello.tres" id="4_j0u4w"]
+[ext_resource type="Resource" uid="uid://kvg0ewyydhdm" path="res://data/sanitari/vasca.tres" id="5_ya3gk"]
+[ext_resource type="Resource" uid="uid://duv1r1p8v7vl7" path="res://data/sanitari/bidet.tres" id="6_lntxj"]
+
+[node name="Sanitario" type="Control" unique_id=634321262]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bu3x4")
+confs = Array[ExtResource("2_5uvdf")]([ExtResource("4_j0u4w"), ExtResource("3_j0u4w"), ExtResource("5_ya3gk"), ExtResource("6_lntxj")])
+
+[node name="sanitario" type="Sprite2D" parent="." unique_id=601325580]
+centered = false
+
+[node name="buttonChiudi" type="Button" parent="." unique_id=2081033788]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+text = "Chiudi"
+
+[node name="button_info" type="Button" parent="." unique_id=682721485]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 264.0
+offset_right = 1148.0
+offset_bottom = 498.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="buttonChiudi" to="." method="_on_button_chiudi_pressed"]
+[connection signal="pressed" from="button_info" to="." method="_on_button_info_pressed"]

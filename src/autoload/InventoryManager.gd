@@ -67,7 +67,8 @@ func inizializzaContenitori() -> void:
 		Item.new("FUSIBILE", "Fusibile 16A", Item.Categoria.NUOVO, true),
 		Item.new("Nastro Americano", "Nastro americano", Item.Categoria.ATTREZZO),
 		Item.new("VITI_PICCOLE", "Viti piccole piatte", Item.Categoria.NUOVO, true),
-		Item.new("VITI_LUNGHE", "Viti lunghe a croce", Item.Categoria.NUOVO, true)
+		Item.new("VITI_LUNGHE", "Viti lunghe a croce", Item.Categoria.NUOVO, true),
+		Item.new("STURALAVANDINI", "Sturalavandini", Item.Categoria.ATTREZZO)
 	]
 	contenitori["cassetta_attrezzi"] = [
 		Item.new("CACCIAVITE_CROCE", "Cacciavite Isolato a croce", Item.Categoria.ATTREZZO),

@@ -6,7 +6,8 @@ const ID_SALVAVITA: String = "SALVAVITA"
 
 func _ready() -> void:
 	elettrico = ElettricoBuilder.build()
-	var raggiunti: Array[String] = elettrico.calcolaPropagation()
+	idraulico = IdraulicoBuilder.build()
+	#var raggiunti: Array[String] = elettrico.calcolaPropagation()
 
 func flip_trigger(nodoID: String) -> void:
 	elettrico.ricercaNodo(nodoID).toggle()
@@ -15,6 +16,7 @@ func flip_trigger(nodoID: String) -> void:
 
 func aggiorna_stato_elettrico() -> void:
 	elettrico.calcolaPropagation()
+	# Rilevazione dispersione salvavita
 	var dispersione_rilevata: bool = false
 	for id: String in elettrico.nodi:
 		var nodo = elettrico.nodi[id] as NodoElettrico
@@ -27,6 +29,18 @@ func aggiorna_stato_elettrico() -> void:
 			salvavita.trigger = false
 			elettrico.calcolaPropagation()
 	EventBus.graph_state_changed.emit("ELETTRICO")
+
+func toggle_faucet(nodoID: String) -> void:
+	verificaGuasti(idraulico.ricercaNodo(nodoID))
+	idraulico.ricercaNodo(nodoID).toggle()
+	aggiorna_stato_idraulico()
+
+func aggiorna_stato_idraulico() -> void:
+	idraulico.calcolaPropagation()
+	
+	EventBus.graph_state_changed.emit("IDRAULICO")
+	
+	pass
 
 func montaSmonta(nodoId: String) -> void:
 	var nodo := ImpiantiManager.elettrico.ricercaNodo(nodoId)
@@ -67,7 +81,13 @@ func montaSmonta(nodoId: String) -> void:
 			EventBus.feedback_azione.emit("Seleziona una lampadina nuova dall'inventario.", true)
 			print("[RIPARAZIONE] Portalampada vuoto: serve LAMPADINA_NUOVA selezionata.")
 
-func verificaGuasti(nodo: NodoElettrico) -> void:
+func verificaGuasti(nodo: NodoImpianto) -> void:
+	if nodo is NodoElettrico:
+		guastoElec(nodo)
+	elif nodo is NodoIdraulico:
+		guastoIdr(nodo)
+
+func guastoElec(nodo: NodoElettrico) -> void:
 	if nodo.condizione != NodoElettrico.Status.SANO and not nodo.scoperto:
 		scopriGuasto(nodo)
 		return
@@ -83,7 +103,26 @@ func verificaGuasti(nodo: NodoElettrico) -> void:
 		if figlio.condizione != NodoElettrico.Status.SANO and figlio.tensione and not figlio.scoperto:
 			scopriGuasto(figlio)
 
-func scopriGuasto(nodo: NodoElettrico) -> void:
+func guastoIdr(nodo: NodoIdraulico) -> void:
+	if nodo.statoGuarnizione != NodoIdraulico.Guarnizione.INTEGRA and not nodo.scoperto:
+		scopriGuasto(nodo)
+		return
+	
+	if not nodo.trigger:
+		return
+	
+	for figlioID: String in idraulico.archi[nodo.id]:
+		var figlio := idraulico.ricercaNodo(figlioID) as NodoIdraulico
+		if figlio == null:
+			continue
+		
+		if figlio.statoGuarnizione != NodoIdraulico.Guarnizione.INTEGRA and figlio.statoPressione != NodoIdraulico.Pressione.BASSA and not figlio.scoperto:
+			scopriGuasto(figlio)
+
+func scopriGuasto(nodo: NodoImpianto) -> void:
 	nodo.scoperto = true
 	var descrizione: String = "Guasto rilevato su: " + nodo.nome
-	EventBus.guasto_scoperto.emit("ELETTRICO", nodo.id, descrizione)
+	if (nodo is NodoElettrico):
+		EventBus.guasto_scoperto.emit("ELETTRICO", nodo.id, descrizione)
+	elif (nodo is NodoIdraulico):
+		EventBus.guasto_scoperto.emit("IDRAULICO", nodo.id, descrizione)

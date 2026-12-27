@@ -50,6 +50,9 @@ func chiudiCorrente() -> void:
 func isOpen() -> bool:
 	return not pila_overlay.is_empty()
 
+func isCurrent(overlay: Node) -> bool:
+	return not pila_overlay.is_empty() and pila_overlay.back() == overlay
+
 func _on_sfondo_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		chiudiCorrente()
@@ -71,15 +74,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_ESCAPE:
 			chiudiCorrente()
 			get_viewport().set_input_as_handled()
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
