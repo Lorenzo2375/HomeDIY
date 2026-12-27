@@ -5,6 +5,7 @@ enum Categoria {
 	GENERALE,
 	ATTREZZI,
 	ELETTRICO,
+	IDRAULICO
 }
 
 @export_group("Argomento")
@@ -38,5 +39,7 @@ static func get_nome_categoria(cat: Categoria) -> String:
 			return "Attrezzi"
 		Categoria.ELETTRICO:
 			return "Elettrico"
+		Categoria.IDRAULICO:
+			return "Idraulico"
 		_:
 			return "Altro"

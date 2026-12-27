@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://cy4ltnq53nm77"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_8eexo"]
+
+[resource]
+script = ExtResource("1_8eexo")
+id = "att_sturalavandini"
+categoria = 1
+ordine = 30
+titolo = "Sturalavandini"
+leftTitle = "A cosa serve"
+leftText = "È lo strumento per eliminare le ostruzioni nei sanitari:
+
+• Funziona su [b]Lavello[/b], [b]Lavabo[/b], [b]Bidet[/b] e [b]Vasca[/b].
+• È un attrezzo [b]riutilizzabile[/b]: non viene consumato dopo la riparazione."
+rightTitle = "Come si usa"
+rightText = "• Seleziona lo [b]Sturalavandini[/b] nella barra dell'inventario.
+• Apri il sanitario pieno d'acqua e clicca sullo scarico.
+• Alterna i tasti [b]↓[/b] e [b]↑[/b] finché il sanitario non si svuota e la missione risulta completata."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

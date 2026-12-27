@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_yrwib")
 id = "elec_scatola"
+categoria = 2
 ordine = 20
 titolo = "Scatole di derivazione"
 leftTitle = "Quando controllarla"
