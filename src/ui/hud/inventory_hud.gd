@@ -17,6 +17,8 @@ var tweenFade: Tween
 	$HBox_slots/PanelContainer5/Label
 ]
 
+var blocked: bool = false
+
 func _ready() -> void:
 	slot_container.modulate.a = 0.0
 	slot_container.visible = false
@@ -42,6 +44,10 @@ func aggiornaHUDInventario(slots: Array[Item], index: int) -> void:
 			# Slot vuoto
 			slot_labels[i].text = ""
 			slot_panels[i].self_modulate = Color(0.7, 0.7, 0.7, 0.5)
+	
+	if blocked:
+		return
+	
 	_mostra_temporaneamente()
 
 func _mostra_temporaneamente() -> void:
@@ -60,6 +66,14 @@ func _mostra_temporaneamente() -> void:
 
 func onGameModeChange(inGame: bool) -> void:
 	visible = inGame
+
+func setBlock(bloccata: bool) -> void:
+	blocked = bloccata
+	if bloccata:
+		if tweenFade != null:
+			tweenFade.kill()
+		slot_container.modulate.a = 0.0
+		slot_container.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:

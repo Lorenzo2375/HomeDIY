@@ -74,15 +74,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_ESCAPE:
 			chiudiCorrente()
 			get_viewport().set_input_as_handled()
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	

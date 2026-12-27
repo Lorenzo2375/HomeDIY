@@ -7,6 +7,9 @@ extends BaseOverlay
 
 var contenitoreID: String = ""
 
+func _ready() -> void:
+	InventoryHud.setBlock(true)
+
 func inizializza(dati: Dictionary) -> void:
 	contenitoreID = dati.get("contenitore_id", "")
 	titolo_contenitore.text = dati.get("titolo", "Contenitore")
@@ -62,4 +65,5 @@ func _on_sposta_in_contenitore(indice_inventario: int) -> void:
 		listUpdate()
 
 func _on_button_chiudi_pressed() -> void:
+	InventoryHud.setBlock(false)
 	chiudi()
