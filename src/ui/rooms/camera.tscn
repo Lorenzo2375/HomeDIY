@@ -20,7 +20,7 @@ centered = false
 [node name="NavigazioneStanze" parent="." unique_id=1674718038 instance=ExtResource("3_g0lpg")]
 stanza_corrente = "camera"
 
-[node name="interruttore_luce" type="Button" parent="." unique_id=550698824]
+[node name="interruttore_luce" type="Button" parent="." unique_id=550698824 groups=["Interrutori"]]
 offset_left = 43.0
 offset_top = 377.0
 offset_right = 81.0

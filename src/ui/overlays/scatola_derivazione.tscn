@@ -63,7 +63,7 @@ visible = false
 texture = ExtResource("6_vxnuw")
 centered = false
 
-[node name="button_tl" type="Button" parent="." unique_id=800069345 groups=["Martello"]]
+[node name="button_tl" type="Button" parent="." unique_id=800069345 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 384.0
 offset_top = 95.0
@@ -72,7 +72,7 @@ offset_bottom = 164.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="button_tr" type="Button" parent="." unique_id=500846290 groups=["Martello"]]
+[node name="button_tr" type="Button" parent="." unique_id=500846290 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 812.0
 offset_top = 95.0
@@ -81,7 +81,7 @@ offset_bottom = 164.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="button_bl" type="Button" parent="." unique_id=388882127 groups=["Martello"]]
+[node name="button_bl" type="Button" parent="." unique_id=388882127 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 383.0
 offset_top = 534.0
@@ -90,7 +90,7 @@ offset_bottom = 598.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="button_br" type="Button" parent="." unique_id=271593688 groups=["Martello"]]
+[node name="button_br" type="Button" parent="." unique_id=271593688 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 812.0
 offset_top = 534.0
