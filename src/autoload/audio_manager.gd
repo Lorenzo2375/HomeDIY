@@ -40,13 +40,13 @@ func _on_play_sfx(nome_suono: String) -> void:
 		"interruttore":
 			play_interruttore()
 		"martello":
-			play_Hammer()
+			sfx_Hammer.play()
 		"book_open":
-			play_BookOpen()
+			BookOpen.play()
 		"book_turn":
 			play_BookTurn()
 		"book_close":
-			play_BookClose()
+			BookClose.play()
 		"piano_on":
 			play_piano()
 		"stura_su":
@@ -82,6 +82,8 @@ func _on_play_sfx(nome_suono: String) -> void:
 func _on_stop_sfx(nome_suono: String) -> void:
 	match nome_suono:
 		"piano_off":
+			if (PianoON.playing):
+				await PianoON.finished
 			PianoGas.stop()
 			PianoOFF.play()
 		"acqua_off":
@@ -108,18 +110,9 @@ func play_interruttore_sfondo() -> void:
 		else:
 			sfx_interruttoreOFF.play()
 
-func play_BookOpen() -> void:
-	BookOpen.play()
-
 func play_BookTurn() -> void:
 	BookTurn.pitch_scale = randf_range(0.95, 1.05)
 	BookTurn.play()
-
-func play_BookClose() -> void:
-	BookClose.play()
-
-func play_Hammer() -> void:
-	sfx_Hammer.play()
 
 func play_piano() -> void:
 	PianoON.play()
@@ -155,6 +148,7 @@ func _connetti_bottone(bottone: BaseButton) -> void:
 	if bottone.is_in_group("Interrutori"):
 		bottone.pressed.connect(func(): EventBus.play_sfx.emit("interruttore"))
 	elif bottone.is_in_group("Acqua"):
+		bottone.pressed.connect(func(): EventBus.play_sfx.emit("martello"))
 		bottone.pressed.connect(func(): toggle_acqua(bottone))
 	elif bottone.is_in_group("Martello"):
 		bottone.pressed.connect(func(): EventBus.play_sfx.emit("martello"))

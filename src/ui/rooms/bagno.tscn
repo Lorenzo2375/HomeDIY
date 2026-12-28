@@ -157,7 +157,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_lavatrice" type="Button" parent="." unique_id=464637131]
+[node name="interruttore_lavatrice" type="Button" parent="." unique_id=464637131 groups=["NoSfx"]]
 offset_left = 485.0
 offset_top = 410.0
 offset_right = 608.0

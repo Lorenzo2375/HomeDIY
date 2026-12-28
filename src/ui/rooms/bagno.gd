@@ -104,6 +104,7 @@ func _on_interruttore_specchio_2_pressed() -> void:
 
 
 func _on_interruttore_lavatrice_pressed() -> void:
+	EventBus.play_sfx.emit("lavatrice_bip")
 	ImpiantiManager.flip_trigger("LAVATRICE")
 	EventBus.interactable_clicked.emit("lavatrice")
 

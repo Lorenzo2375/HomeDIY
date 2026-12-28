@@ -45,7 +45,8 @@ pitch_scale = 2.64
 
 [node name="SfxHammer" type="AudioStreamPlayer" parent="." unique_id=210697320 groups=["Martello"]]
 stream = ExtResource("5_8tiyr")
-volume_db = -11.86
+volume_db = -15.586
+pitch_scale = 4.0
 
 [node name="BookOpen" type="AudioStreamPlayer" parent="." unique_id=1453694710]
 stream = ExtResource("6_mdxe6")
@@ -89,6 +90,8 @@ stream = ExtResource("16_a8owg")
 
 [node name="SfxLavatriceBip" type="AudioStreamPlayer" parent="." unique_id=837044929]
 stream = ExtResource("17_wfp44")
+volume_db = -14.071
+pitch_scale = 1.75
 
 [node name="SfxCassettaApri" type="AudioStreamPlayer" parent="." unique_id=339118127]
 stream = ExtResource("18_wjj7b")
@@ -96,6 +99,7 @@ volume_db = -7.953
 
 [node name="SfxCassettaChiudi" type="AudioStreamPlayer" parent="." unique_id=1181330619]
 stream = ExtResource("19_tgfni")
+volume_db = -6.117
 
 [node name="SfxCassettieraApri" type="AudioStreamPlayer" parent="." unique_id=1876726309]
 stream = ExtResource("20_3nef7")
@@ -103,12 +107,16 @@ volume_db = -7.953
 
 [node name="SfxCassettieraChiudi" type="AudioStreamPlayer" parent="." unique_id=27758631]
 stream = ExtResource("21_uncrk")
+volume_db = -5.507
 
 [node name="SfxLampadinaAvvita" type="AudioStreamPlayer" parent="." unique_id=439357992]
 stream = ExtResource("22_u28ax")
+volume_db = -6.118
 
 [node name="SfxLampadinaSvita" type="AudioStreamPlayer" parent="." unique_id=716621110]
 stream = ExtResource("23_2ein5")
+volume_db = -6.118
 
 [node name="SfxViteSvita" type="AudioStreamPlayer" parent="." unique_id=756621305]
 stream = ExtResource("24_oskr5")
+volume_db = -6.118
